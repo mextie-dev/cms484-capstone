@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgvm70qltk6pr"]
 
 [ext_resource type="Script" uid="uid://b4ytfinq41hnh" path="res://ui/pause_menu/pause_script_test.gd" id="1_mnjdh"]
+[ext_resource type="Theme" uid="uid://ctlrpgmav2baq" path="res://assets/themes/editedmaintheme.tres" id="2_jbgdu"]
 
 [node name="Pause" type="Control" unique_id=1937026412]
 process_mode = 3
@@ -13,9 +14,10 @@ grow_vertical = 2
 script = ExtResource("1_mnjdh")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1520279487]
-modulate = Color(1, 1, 1, 0.44705883)
+modulate = Color(1, 1, 1, 0.5921569)
+self_modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
 position = Vector2(16, 10)
-color = Color(0, 0, 0, 1)
+color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 polygon = PackedVector2Array(640, 75, 640, 890, 1340, 890, 1340, 75)
 metadata/_edit_lock_ = true
 
@@ -25,6 +27,7 @@ offset_left = 700.0
 offset_top = 18.0
 offset_right = 1300.0
 offset_bottom = 318.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 80
 text = "Paused"
 horizontal_alignment = 1
@@ -36,6 +39,7 @@ offset_left = 750.0
 offset_top = 260.0
 offset_right = 1250.0
 offset_bottom = 440.0
+theme = ExtResource("2_jbgdu")
 theme_override_font_sizes/font_size = 50
 text = "Settings"
 
@@ -45,6 +49,7 @@ offset_left = 750.0
 offset_top = 460.0
 offset_right = 1250.0
 offset_bottom = 640.0
+theme = ExtResource("2_jbgdu")
 theme_override_font_sizes/font_size = 50
 text = "Return to Title"
 
@@ -54,6 +59,7 @@ offset_left = 750.0
 offset_top = 660.0
 offset_right = 1250.0
 offset_bottom = 840.0
+theme = ExtResource("2_jbgdu")
 theme_override_font_sizes/font_size = 50
 text = "Quit to Desktop"
 

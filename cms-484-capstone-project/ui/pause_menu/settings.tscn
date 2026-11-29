@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xqndkj2cy3y2"]
 
 [ext_resource type="Script" uid="uid://d0iauap6ujage" path="res://ui/pause_menu/settings.gd" id="1_mh368"]
+[ext_resource type="Theme" uid="uid://ctlrpgmav2baq" path="res://assets/themes/editedmaintheme.tres" id="2_h0ols"]
 
 [node name="Settings" type="Control" unique_id=309985639]
 layout_mode = 3
@@ -12,9 +13,10 @@ grow_vertical = 2
 script = ExtResource("1_mh368")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1291833587]
-modulate = Color(1, 1, 1, 0.44705883)
+modulate = Color(1, 1, 1, 0.5921569)
+self_modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
 position = Vector2(16, 10)
-color = Color(0, 0, 0, 1)
+color = Color(0.24115604, 0.24115604, 0.24115601, 1)
 polygon = PackedVector2Array(640, 75, 640, 890, 1340, 890, 1340, 75)
 metadata/_edit_lock_ = true
 
@@ -24,6 +26,7 @@ offset_left = 700.0
 offset_top = 18.0
 offset_right = 1300.0
 offset_bottom = 318.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 80
 text = "Settings"
 horizontal_alignment = 1
@@ -35,6 +38,8 @@ offset_left = -185.0
 offset_top = 128.0
 offset_right = 415.0
 offset_bottom = 428.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 text = "Volume:"
 horizontal_alignment = 1
@@ -46,6 +51,7 @@ offset_left = -155.0
 offset_top = 268.0
 offset_right = 445.0
 offset_bottom = 568.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 50
 text = "Fullscreen:"
 horizontal_alignment = 1
@@ -57,6 +63,7 @@ offset_left = 986.0
 offset_top = 230.0
 offset_right = 1323.0
 offset_bottom = 376.0
+theme = ExtResource("2_h0ols")
 
 [node name="OptionButton" type="OptionButton" parent="." unique_id=158030543]
 layout_mode = 0
@@ -64,6 +71,7 @@ offset_left = 1025.0
 offset_top = 404.0
 offset_right = 1302.0
 offset_bottom = 475.0
+theme = ExtResource("2_h0ols")
 theme_override_font_sizes/font_size = 28
 selected = 0
 item_count = 2
