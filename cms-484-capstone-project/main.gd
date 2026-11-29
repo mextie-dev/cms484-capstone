@@ -5,7 +5,20 @@ const CHAT_UI = preload("uid://beywjhirqdn3r")
 
 @onready var multiplayer_test_room: Node3D = $MultiplayerTestRoom
 @onready var login_layer: CanvasLayer = $LoginLayer
+@onready var login: Control = $"LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login"
 
+@onready var cutscene_space: Node3D = $"LoginLayer/OpeningCutscene/3dSpace"
+@onready var cutscene_camera: Camera3D = $"LoginLayer/OpeningCutscene/3dSpace/Camera3D"
+@onready var cutscene_room: Node3D = $"LoginLayer/OpeningCutscene/3dSpace/MultiplayerTestRoom"
+@onready var game_camera: Camera3D = $"MultiplayerTestRoom/Camera3D"
+
+@onready var title_screen: CanvasItem = $"LoginLayer/OpeningCutscene/3dSpace/TitleScreen"
+@onready var cutscene: CanvasItem = $"LoginLayer/OpeningCutscene"
+
+func _ready() -> void:
+	login.server_started.connect(_on_login_server_started)
+	login.server_stopped.connect(_on_login_server_stopped)
+	
 ## The chat panel instanced for this session. Held so it can be freed on
 ## teardown - otherwise rejoining stacks a second one on top of the first.
 var _chat_ui: Control = null
@@ -23,8 +36,20 @@ func _on_login_server_started() -> void:
 	_chat_ui = CHAT_UI.instantiate()
 	add_child(_chat_ui)
 	multiplayer_test_room.initialize()
+	
+	# The title screen camera was first into the tree, so it owns the viewport.
+	# Give it to the gameplay camera that PhantomCameraHost is driving.
+	cutscene_room.hide()
+	cutscene_room.process_mode = Node.PROCESS_MODE_DISABLED
+	game_camera.make_current()
 
 	login_layer.hide()
+	
+	title_screen.hide()
+	cutscene.hide()
+	
+	await get_tree().create_timer(1.0).timeout
+	print("[main] active camera: ", get_viewport().get_camera_3d().get_path())
 
 
 ## Fired by Login.server_stopped, which comes from ServerSetup.lost_connection.
@@ -51,8 +76,14 @@ func unload_world() -> void:
 	multiplayer.multiplayer_peer = null
 
 	login_layer.show()
+	
+	cutscene_room.show()
+	cutscene_room.process_mode = Node.PROCESS_MODE_INHERIT
+	cutscene_camera.make_current()
+	
+	title_screen.show()
+	cutscene.show()
 
 	# ServerSetup hid itself when we hosted/joined, and it still owns the EOS
 	# lobby membership - let it clean up and resume polling.
-	if login_layer.has_node("Login/ServerSetup"):
-		login_layer.get_node("Login/ServerSetup").return_to_menu()
+	login.get_node("ServerSetup").return_to_menu()

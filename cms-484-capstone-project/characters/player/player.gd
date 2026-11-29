@@ -51,9 +51,13 @@ const CHAT_BUBBLE_3D = preload("uid://b7mkopsiirqtl")
 @onready var maincam: PlayerCamera = get_node(maincam_path)
 @onready var interact_cast: RayCast3D = get_node(interactcast_path)
 @onready var sync: MultiplayerSynchronizer = $MultiplayerSynchronizer
+@onready var interact_text: Label = $CanvasLayer/BoxContainer/InteractText
 
 @onready var bubble_point: Marker3D = $VisualRoot/BubblePoint
 
+@export var is_following: bool = false
+@export var target: Node2D
+@export var speed: float = 150.0
 
 var display_name : String
 
@@ -102,6 +106,10 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	# Remote players' CanvasLayers would otherwise draw on your screen too
+	if not is_multiplayer_authority():
+		$CanvasLayer.hide()
+		
 	if is_multiplayer_authority():
 		maincam.activate()
 		synced_position = global_position
@@ -131,13 +139,50 @@ func _on_synchronized() -> void:
 	_net_target = synced_position
 	_packet_age = 0.0
 
+func _get_interactable() -> Node:
+	var hit := interact_cast.get_collider() as Node
+	while hit != null and not hit.has_method("interact"):
+		hit = hit.get_parent()
+	return hit
 
 ## if this IS the peer, treat it like god and handle phyics throguh it
-func _physics_process(delta: float) -> void:
+func _physics_process(delta):
 	if is_multiplayer_authority():
 		_simulate_local(delta)
+		_update_interact_prompt()
 	else:
 		_smooth_remote(delta)
+
+
+func _update_interact_prompt() -> void:
+	interact_text.visible = _get_interactable() != null
+
+
+func try_interact() -> void:
+	var hit := _get_interactable()
+	if hit == null:
+		return
+		
+	if Dialogic.current_state != Dialogic.States.IDLE:
+		return
+		
+	if not "npc_id" in hit:
+		hit.interact(multiplayer.get_unique_id())
+	elif multiplayer.is_server():
+		hit.interact(multiplayer.get_unique_id())
+	else:
+		request_npc_interaction.rpc_id(1, hit.npc_id)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_npc_interaction(npc_id: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	for npc in get_tree().get_nodes_in_group("npcs"):
+		if npc.npc_id == npc_id:
+			npc.interact(sender_id)
+			return
 
 ## actual movement and input stuff
 func _simulate_local(delta: float) -> void:
@@ -145,7 +190,7 @@ func _simulate_local(delta: float) -> void:
 	# keyboard no matter what has GUI focus. While a text field is focused,
 	# ignore movement keys but keep simulating, so gravity and friction still
 	# bring the player to a natural stop and position keeps syncing.
-	var typing := _is_typing()
+	var typing := _is_typing() or Dialogic.current_state != Dialogic.States.IDLE
 
 	if not is_on_floor():
 		velocity.y -= _gravity * gravity_multiplier * delta
@@ -234,23 +279,20 @@ func spawn_chat_bubble(message: String) -> void:
 	bubble.chat_bubble.show_bubble(message)
 
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
 	if event.is_action_pressed("interact"):
 		try_interact()
 
-func try_interact() -> void:
 	if interact_cast.is_colliding():
 		var target = interact_cast.get_collider()
 		if target.has_method("interact"):
 			request_npc_interaction.rpc_id(1, target.npc_id)
-
-@rpc("any_peer", "call_remote", "reliable")
-func request_npc_interaction(npc_id: String) -> void:
+			
 	if not multiplayer.is_server():
 		return
+		
 	var sender_id = multiplayer.get_remote_sender_id()
 
 

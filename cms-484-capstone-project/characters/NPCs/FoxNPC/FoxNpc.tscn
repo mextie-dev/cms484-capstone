@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bb7iywmg8ag62"]
 
-[ext_resource type="Script" uid="uid://nyptv7oh5xw8" path="res://characters/NPCs/Interactiable.gd" id="1_8qnsj"]
+[ext_resource type="Script" uid="uid://nyptv7oh5xw8" path="res://characters/NPCs/FoxNPC/InteractableFox.gd" id="1_sqsfk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6xfvc"]
 
@@ -26,7 +26,7 @@ _data = {
 
 [node name="NpcQuest1" type="CharacterBody3D" unique_id=1617698611]
 process_mode = 3
-script = ExtResource("1_8qnsj")
+script = ExtResource("1_sqsfk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1608719317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0151782, 0.0033584833)

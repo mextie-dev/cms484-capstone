@@ -1,0 +1,13 @@
+[wait_input]
+\dorm_npc: Hey, are you here to see your dorm too?
+- Yeah! I can't wait to see what room I get!
+	\dorm_npc: I know right! I hope I get a good one!
+	jump continue quest
+- No, I was just looking around.
+	\dorm_npc: Oh, ok! I hope to see you around sometime.
+	[end_timeline]
+label continue quest
+\dorm_npc: I think their handing out room assignments over there.
+\dorm_npc: Hopefully I see you around!
+player_name: See you around!
+[end_timeline]

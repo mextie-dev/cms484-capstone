@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dpftj4tfq1fiu"]
 
+[ext_resource type="Script" uid="uid://b2thmfmrc5fde" path="res://characters/NPCs/DormNPC/InteractableDorm.gd" id="1_xcjqx"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6xfvc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qgmad"]
@@ -24,6 +26,7 @@ _data = {
 
 [node name="NpcQuest4" type="CharacterBody3D" unique_id=1617698611]
 process_mode = 3
+script = ExtResource("1_xcjqx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1608719317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0151782, 0.0033584833)
@@ -34,16 +37,16 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1368003, 0)
 text = "Dorm NPC"
 
-[node name="InteractionArea" type="Area3D" parent="." unique_id=1216155486]
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1372644698]
 collision_layer = 5
 collision_mask = 5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=463488596]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1567928642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0083889365, 1.0201557, 0.013304591)
 shape = SubResource("CapsuleShape3D_qgmad")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1706612689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9552593, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 layers = 5
 mesh = SubResource("CapsuleMesh_axdrs")
 
@@ -58,5 +61,5 @@ libraries/ = SubResource("AnimationLibrary_kxjf4")
 [node name="Interact" type="RayCast3D" parent="." unique_id=625879370]
 transform = Transform3D(-0.9921386, 0, -0.1251435, 0, 1, 0, 0.1251435, 0, -0.9921386, 0, 1.4205226, 0)
 target_position = Vector3(0, 0, -3)
-collision_mask = 5
+collision_mask = 4
 collide_with_areas = true
