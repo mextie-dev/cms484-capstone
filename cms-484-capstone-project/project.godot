@@ -58,7 +58,8 @@ directories/dtl_directory={
 "intro": "res://components/timelines/intro.dtl",
 "second_quest": "res://components/timelines/second_quest.dtl",
 "side_conversation": "res://components/timelines/side_conversation.dtl",
-"third_quest": "res://components/timelines/third_quest.dtl"
+"third_quest": "res://components/timelines/third_quest.dtl",
+"timeline": "res://components/timelines/timeline.dtl"
 }
 layout/style_directory={}
 text/letter_speed=0.01

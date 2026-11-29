@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bb7iywmg8ag62"]
 
-[ext_resource type="Script" uid="uid://nyptv7oh5xw8" path="res://characters/NPCs/FoxNPC/InteractableFox.gd" id="1_sqsfk"]
+[ext_resource type="Script" uid="uid://nyptv7oh5xw8" path="res://characters/NPCs/Interactiable.gd" id="1_sqsfk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6xfvc"]
 
