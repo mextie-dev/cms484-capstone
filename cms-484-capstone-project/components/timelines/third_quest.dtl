@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 if {quest_stage} < 5:
 	quest_guide: You should go talk to The Fox first.
 else:
@@ -11,4 +12,24 @@ else:
 	- Yes!
 		jump questions
 	- No
-		[end_timeline]
+		[end_timeline]		[end_timeline]
+=======
+[wait_input]
+if {player_name_intro} == "":
+	quest_guide: You should go talk to The Fox first
+	[end_timeline]
+if {first_quest.r_number} == "":
+	quest_guide: You should go talk to Security first
+	[end_timeline]
+if {second_quest.random_building} == "":
+	quest_guide: You should go to the dorm first
+	[end_timeline]
+if {second_quest.random_room_number} == "":
+	quest_guide: You should go to the dorm first
+	[end_timeline]
+player_name: Excuse me, is this the Bush Science Center?
+proffesor_npc: Yes this is! what can I help you with?
+- 
+- 
+-
+>>>>>>> parent of 23e54a3 (NPC Interaction)

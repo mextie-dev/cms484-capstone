@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://dj8e836fk6d4k"]
 
-[ext_resource type="Script" uid="uid://cgp838ltwj7yi" path="res://characters/NPCs/SecurityNPC/InteractableSec.gd" id="1_ofvek"]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6xfvc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6slc1"]
@@ -26,7 +24,6 @@ _data = {
 
 [node name="NpcQuest2" type="CharacterBody3D" unique_id=1617698611]
 process_mode = 3
-script = ExtResource("1_ofvek")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1608719317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0151782, 0.0033584833)
@@ -37,11 +34,11 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1368003, 0)
 text = "Security NPC"
 
-[node name="InteractionArea" type="Area3D" parent="." unique_id=1967933288]
+[node name="InteractionArea" type="Area3D" parent="." unique_id=300801722]
 collision_layer = 5
 collision_mask = 5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=753698063]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=118433143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0083889365, 1.0201557, 0.013304591)
 shape = SubResource("CapsuleShape3D_6slc1")
 
