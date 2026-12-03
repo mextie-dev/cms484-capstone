@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://bcibnx05wynfj"
 
 [autoload]
 
+PhantomCameraManager="*uid://duq6jhf6unyis"
 Debug="*uid://c7bflagj2bqku"
 EOSGRuntime="*uid://7saywdx0ipep"
 HPlatform="*uid://yl2muvqrdiud"
@@ -36,7 +37,6 @@ Chat="*uid://camnjctmrhvxd"
 PlayerData="*uid://doeprtvcwfbtt"
 Options="*uid://bhqqwpj3ixwq1"
 Dialogic="*uid://ds2q0uclmolvu"
-PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [debug]
 
@@ -57,7 +57,10 @@ directories/dtl_directory={
 "first quest": "res://components/timelines/first quest.dtl",
 "intro": "res://components/timelines/intro.dtl",
 "second_quest": "res://components/timelines/second_quest.dtl",
+<<<<<<< HEAD
 "side_conversation": "res://components/timelines/side_conversation.dtl",
+=======
+>>>>>>> parent of 23e54a3 (NPC Interaction)
 "third_quest": "res://components/timelines/third_quest.dtl",
 "timeline": "res://components/timelines/timeline.dtl"
 }
@@ -105,7 +108,6 @@ variables={
 },
 "player_name_intro": "",
 "professor_name": "",
-"quest_stage": 0,
 "rando_student": "",
 "second_quest": {
 "random_building": "",
@@ -114,7 +116,7 @@ variables={
 "security_person": ""
 }
 layout/style_list=[]
-layout/default_style=""
+layout/default_style="Default"
 glossary/default_case_sensitive=true
 
 [display]
@@ -208,7 +210,6 @@ dialogic_default_action={
 , Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":32,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 , Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":88,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":0,"pressure":0.0,"pressed":false,"script":null)
-, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
 ]
 }
 

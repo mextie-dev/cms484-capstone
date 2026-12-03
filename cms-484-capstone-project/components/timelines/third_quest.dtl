@@ -12,7 +12,7 @@ else:
 	- Yes!
 		jump questions
 	- No
-		[end_timeline]		[end_timeline]
+		[end_timeline]
 =======
 [wait_input]
 if {player_name_intro} == "":
