@@ -5,8 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://by4s02ex7sbrg" path="res://ui/opening_cutscene.tscn" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://dwohthfw8o2hg" path="res://ui/opening_cutscene.gd" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://ddbpmf5vs0cyu" path="res://maps/multiplayer_test_room.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bgvm70qltk6pr" path="res://ui/pause_menu/pause_menu.tscn" id="6_272bh"]
-[ext_resource type="PackedScene" uid="uid://xqndkj2cy3y2" path="res://ui/pause_menu/settings.tscn" id="7_5vw27"]
 
 [node name="Main" type="Node" unique_id=260151164]
 script = ExtResource("1_0xm2m")
@@ -45,10 +43,6 @@ color = Color(0.2053298, 0.1905733, 0.30956337, 1)
 [node name="MultiplayerTestRoom" parent="." unique_id=2096257186 instance=ExtResource("3_h2yge")]
 process_mode = 4
 visible = false
-
-[node name="Pause" parent="." unique_id=1937026412 instance=ExtResource("6_272bh")]
-
-[node name="Settings" parent="." unique_id=309985639 instance=ExtResource("7_5vw27")]
 
 [connection signal="server_started" from="LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login" to="." method="_on_login_server_started"]
 [connection signal="server_started" from="LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login" to="LoginLayer/OpeningCutscene" method="_on_login_server_started"]
