@@ -4,9 +4,9 @@ else:
 	player_name: Excuse me, is this the Bush Science Center?
 	proffesor_npc: Yes this is! what can I help you with?
 	label questions
-	- 
-	- 
-	- 
+	- What is the main function of this building?
+	- What majors and minors are offered here?
+	- What else is offered in this building?
 	proffesor_npc: Anything else I can help you with?
 	- Yes!
 		jump questions
