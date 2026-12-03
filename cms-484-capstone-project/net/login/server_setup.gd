@@ -277,7 +277,6 @@ func join_selected_lobby(chosen_lobby: HLobby) -> void:
 	print("[net] Connected to host. Godot peer ID: ", multiplayer.get_unique_id())
 
 	_current_lobby = lobby
-	$ConnectedLabel.text = "CONNECTED TO: " + host_id
 	joined_lobby.emit()
 	self.hide()
 
@@ -361,7 +360,6 @@ func return_to_menu() -> void:
 	selected_lobby_id = ""
 	_latest_lobbies = []
 	item_list.clear()
-	$ConnectedLabel.text = "CONNECTED TO SERVER: NO"
 
 	self.show()
 	_start_refreshing()
