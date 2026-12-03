@@ -162,16 +162,16 @@ mass = 6.176
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1764035, 0.062505454, -0.33649695)
 
 [node name="NpcQuest1" parent="." unique_id=1617698611 instance=ExtResource("10_4wjd6")]
-transform = Transform3D(-0.9964136, 0, 0.08461636, 0, 1, 0, -0.08461636, 0, -0.9964136, 4.3567615, 0, 20.407875)
+transform = Transform3D(-0.9964136, 0, 0.08461636, 0, 1, 0, -0.08461636, 0, -0.9964136, -0.11142588, 0, 5.2009144)
 
 [node name="NpcQuest4" parent="." unique_id=1549686010 instance=ExtResource("11_7dolx")]
-transform = Transform3D(-0.9351814, 0, 0.3541691, 0, 1, 0, -0.3541691, 0, -0.9351814, -6.1764035, 0.062505454, 14.832422)
+transform = Transform3D(-0.5634002, 0, -0.82618415, 0, 1, 0, 0.82618415, 0, -0.5634002, 35.09826, 0.062505454, -15.014738)
 
 [node name="NpcQuest5" parent="." unique_id=1174550464 instance=ExtResource("12_d7w4o")]
-transform = Transform3D(-0.99247336, 0, 0.122460626, 0, 1, 0, -0.122460626, 0, -0.99247336, -7.373727, 0, 7.459143)
+transform = Transform3D(-0.99247336, 0, 0.122460626, 0, 1, 0, -0.122460626, 0, -0.99247336, 17.261967, 0, 72.9219)
 
 [node name="NpcQuest2" parent="." unique_id=553853476 instance=ExtResource("13_ts5ig")]
-transform = Transform3D(-0.9977386, 0, -0.06721359, 0, 1, 0, 0.06721359, 0, -0.9977386, 4.14046, 0, 7.528092)
+transform = Transform3D(-0.63916844, 0, -0.7690668, 0, 1, 0, 0.7690668, 0, -0.63916844, 28.258854, 0, 21.57573)
 
 [node name="NpcQuest3" parent="." unique_id=34846183 instance=ExtResource("14_50csr")]
-transform = Transform3D(-0.9999043, 0, 0.013835553, 0, 1, 0, -0.013835553, 0, -0.9999043, 0, 0, 10.926403)
+transform = Transform3D(0.944436, 0, -0.32869527, 0, 1, 0, 0.32869527, 0, 0.944436, 16.839668, 0, -38.909485)

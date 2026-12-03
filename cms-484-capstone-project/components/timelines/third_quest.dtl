@@ -1,3 +1,19 @@
+<<<<<<< HEAD
+if {quest_stage} < 5:
+	quest_guide: You should go talk to The Fox first.
+else:
+	player_name: Excuse me, is this the Bush Science Center?
+	proffesor_npc: Yes this is! what can I help you with?
+	label questions
+	- What is the main function of this building?
+	- What majors and minors are offered here?
+	- What else is offered in this building?
+	proffesor_npc: Anything else I can help you with?
+	- Yes!
+		jump questions
+	- No
+		[end_timeline]
+=======
 [wait_input]
 if {player_name_intro} == "":
 	quest_guide: You should go talk to The Fox first
@@ -16,3 +32,4 @@ proffesor_npc: Yes this is! what can I help you with?
 - 
 - 
 -
+>>>>>>> parent of 23e54a3 (NPC Interaction)

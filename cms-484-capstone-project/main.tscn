@@ -22,6 +22,7 @@ visible = true
 [node name="SXSELogo" parent="LoginLayer/OpeningCutscene" index="1" unique_id=1093382194]
 visible = true
 
+
 [node name="TitleScreen" parent="LoginLayer/OpeningCutscene/3dSpace" parent_id_path=PackedInt32Array(1805559102, 2000501314) index="2" unique_id=1761328639]
 z_index = -1
 position = Vector2(979, 601)
@@ -52,5 +53,6 @@ visible = false
 [connection signal="server_started" from="LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login" to="." method="_on_login_server_started"]
 [connection signal="server_started" from="LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login" to="LoginLayer/OpeningCutscene" method="_on_login_server_started"]
 [connection signal="server_stopped" from="LoginLayer/OpeningCutscene/3dSpace/TitleScreen/Login" to="." method="_on_login_server_stopped"]
+
 
 [editable path="LoginLayer/OpeningCutscene"]

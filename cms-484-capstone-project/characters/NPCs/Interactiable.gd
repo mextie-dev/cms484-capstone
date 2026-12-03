@@ -1,15 +1,22 @@
 extends CharacterBody3D
 
-@export var npc_id: String = "FoxNPC"
+@export var npc_id: String = "FoxNpc"
+@export_file("*.dtl") var timeline: String = "res://components/timelines/intro.dtl"
 
-func interact(player_peer_id: int):
+
+func _ready() -> void:
+	add_to_group("npcs")
+
+
+func interact(player_peer_id: int) -> void:
 	if not multiplayer.is_server():
 		return
-	
-	print("Player %d interacted with %s" % [player_peer_id, npc_id])
-	open_dialogue_client.rpc_id(player_peer_id, npc_id)
+	open_dialogue_client.rpc_id(player_peer_id, timeline)
+
 
 @rpc("authority", "call_local", "reliable")
-func open_dialogue_client(id: String):
-	Dialogic.start_dialogue(id)
-	
+func open_dialogue_client(timeline_path: String) -> void:
+	# Don't restart if a conversation is already running
+	if Dialogic.current_state != Dialogic.States.IDLE:
+		return
+	Dialogic.start(timeline_path)

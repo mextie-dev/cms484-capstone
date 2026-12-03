@@ -57,6 +57,10 @@ directories/dtl_directory={
 "first quest": "res://components/timelines/first quest.dtl",
 "intro": "res://components/timelines/intro.dtl",
 "second_quest": "res://components/timelines/second_quest.dtl",
+<<<<<<< HEAD
+"side_conversation": "res://components/timelines/side_conversation.dtl",
+=======
+>>>>>>> parent of 23e54a3 (NPC Interaction)
 "third_quest": "res://components/timelines/third_quest.dtl",
 "timeline": "res://components/timelines/timeline.dtl"
 }
